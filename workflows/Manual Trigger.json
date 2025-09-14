@@ -1,0 +1,973 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n\t\"date\": \"07/29/2025\",\n  \"companyName\": \"LinkedI\",\n  \"jobRole\": \"Full-Stack Engineer\",\n  \"jobBoard\": \"LinkedIn\",\n  \"status\": \"Review&Reply\",\n  \"remarks\": \"LinkedIn application status update.\",\n  \"id\": \"linkedin_full-stack engineer\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        192
+      ],
+      "id": "aa81a0d2-11bf-4ac7-8d60-28aad937a94d",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.output.status }}",
+                    "rightValue": "Applied",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "7ffdbbe1-ca8a-45d3-9775-5febd74bf6f8"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "63322595-b758-4bcd-b73d-e1984d09ab5c",
+                    "leftValue": "={{ $json.output.status }}",
+                    "rightValue": "Assessment",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e5118dd1-6d2c-4b5d-8ef4-c105f97fc990",
+                    "leftValue": "={{ $json.output.status }}",
+                    "rightValue": "Interview",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "2ebec94b-effb-4b53-bbba-f9d471509dc1",
+                    "leftValue": "={{ $json.output.status }}",
+                    "rightValue": "Rejected",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cc949e9d-3ce0-4df9-aa8e-f529714eddd3",
+                    "leftValue": "={{ $json.output.status }}",
+                    "rightValue": "Reschedule",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "ad7395d2-d03a-4991-b083-98084f8ce8fa",
+                    "leftValue": "={{ $json.output.status }}",
+                    "rightValue": "Review&Reply",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "bb90741c-a51d-442b-b79d-1ac990ccc199",
+                    "leftValue": "={{ $json.output.status }}",
+                    "rightValue": "Irrelevant",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1776,
+        496
+      ],
+      "id": "0a926a94-1729-4241-a945-ca53e3d03c2f",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Get Messages').item.json.id }}",
+        "labelIds": [
+          "Label_4420116716246839992"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2704,
+        576
+      ],
+      "id": "ae9e61e9-7b68-4ab3-98b6-2c976cdebadf",
+      "name": "Rejected label",
+      "webhookId": "7cf8a751-a9f7-40f3-9150-7976171dae7d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DmnLzy3w8u3mnJHp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1umdqTyw59SBM05-M-imloplba2t6RtFshat-p3TyVhc/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "job details",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1umdqTyw59SBM05-M-imloplba2t6RtFshat-p3TyVhc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "date": "={{ $('Switch').item.json.output.date }}",
+            "companyName": "={{ $('Switch').item.json.output.companyName }}",
+            "jobRole": "={{ $('Switch').item.json.output.jobRole }}",
+            "status": "={{ $('Switch').item.json.output.status }}",
+            "remarks": "={{ $('Switch').item.json.output.remarks }}",
+            "jobBoard": "={{ $('Switch').item.json.output.jobBoard }}"
+          },
+          "matchingColumns": [
+            "Date"
+          ],
+          "schema": [
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "companyName",
+              "displayName": "companyName",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jobRole",
+              "displayName": "jobRole",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "jobBoard",
+              "displayName": "jobBoard",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "remarks",
+              "displayName": "remarks",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        3104,
+        752
+      ],
+      "id": "a4b6d482-5120-4721-9aae-1a1840638bc6",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "e4hnbQnOpny7fjGJ",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.0-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        32,
+        176
+      ],
+      "id": "7ee76645-57b7-4743-94c3-0b3401e88008",
+      "name": "Google Gemini Chat Model"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Get Messages').item.json.id }}",
+        "labelIds": [
+          "Label_3115761143903899728"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2336,
+        512
+      ],
+      "id": "aa258cc9-b9a1-4e16-8cf4-684382349842",
+      "name": "Assessment Label",
+      "webhookId": "fc4750c4-00ee-4695-8a42-dc0d84046189",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DmnLzy3w8u3mnJHp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Get Messages').item.json.id }}",
+        "labelIds": [
+          "Label_868746065266306926"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2496,
+        544
+      ],
+      "id": "0f2c6f3d-2421-4e77-93b0-b7e050453ebd",
+      "name": "Interview Label",
+      "webhookId": "2d39a4ca-8bbe-49a5-8131-213f41387404",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DmnLzy3w8u3mnJHp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Get Messages').item.json.id }}",
+        "labelIds": [
+          "Label_6841314542172032203"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        480
+      ],
+      "id": "b6922cf8-8172-4e33-9801-2d283e78f969",
+      "name": "Applied Label",
+      "webhookId": "26e1ae95-deb2-4b19-b702-f3f638071aa0",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DmnLzy3w8u3mnJHp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Get Messages').item.json.id }}",
+        "labelIds": [
+          "Label_2954874436062362319"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2064,
+        672
+      ],
+      "id": "4523ce7b-e766-4080-a2cd-55c68eaa8ed2",
+      "name": "Reschedule Label",
+      "webhookId": "2ce40b3f-70e9-484e-bd68-efa352a92e1a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DmnLzy3w8u3mnJHp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Get Messages').item.json.id }}",
+        "labelIds": [
+          "Label_386400505564903618"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2256,
+        768
+      ],
+      "id": "f988ab25-0e79-4861-a740-0d894c1d6d61",
+      "name": "Review&Reply Label",
+      "webhookId": "68f06347-d12f-4e58-951b-68fd8ac0105f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DmnLzy3w8u3mnJHp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        544
+      ],
+      "id": "a164b69a-0e36-405f-8670-5004a1496c57",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 100,
+        "simple": false,
+        "filters": {
+          "q": "label:inbox -label:applied -label:interview -label:promotions -label:submission -label:rejection -label:reschedule -label:review---reply -label:irrelavant -label:assesment -label:assesment-Completed -label:review---reply-completed "
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        544
+      ],
+      "id": "102db3be-e0b9-4f3e-b124-a2f073a666a8",
+      "name": "Get Messages",
+      "webhookId": "a6da536d-5209-49e7-aeaa-79cee685e540",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DmnLzy3w8u3mnJHp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function extractVisibleText(html) {\n  // Remove all <script> and <style> tags with content\n  let cleaned = html.replace(/<script[^>]*>[\\s\\S]*?<\\/script>/gi, '')\n                  .replace(/<style[^>]*>[\\s\\S]*?<\\/style>/gi, '');\n\n  // Replace <br>, <p>, <div>, and similar with line breaks or spaces\n  cleaned = cleaned.replace(/<\\/?(p|div|br|li|tr|td|th|a)[^>]*>/gi, '\\n');\n\n  // Remove all remaining HTML tags\n  cleaned = cleaned.replace(/<\\/?[^>]+(>|$)/g, '');\n\n  // Convert multiple spaces/newlines into a single space\n  cleaned = cleaned.replace(/\\s+/g, ' ').trim();\n  \n  // Convert double quote tot single \n  cleaned = cleaned.replace(/\"/g, \"'\");\n\n// Return it\nreturn cleaned;\n}\n\nfor (const item of $input.all()) {\n   const html = item.json.html || '';\n\n  item.json.from.text = item.json.from.text.replace(/\"/g, \"'\");\n  item.json.text = extractVisibleText(html)  \n}\n\nreturn $input.all()"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1168,
+        560
+      ],
+      "id": "c1c8cf32-6c8b-4b4e-a796-58c70476275f",
+      "name": "clean text"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a job search assistant. Read job-related emails and extract exactly 7 fields in clean text format. Output must be plain text — no JSON, no bullet points, and no default structures like {\"output\":\"unknown\"}.\n\nYou will receive emails in this format:\nDate: {{ $json.headers.date }}\nFrom: {{ $json.headers.from }}\nBody: {{ $json.text }}\n\nExtract and return all 7 fields, even if values must be defaulted:\n\n---\n\ndate:  \nFormat MM/DD/YYYY, extracted from the header. If missing, return N/A.\n\ncompanyName:  \nTry to infer from sender address or body. If unclear, return N/A.\n\njobRole:  \nJob title mentioned in the email. If not found, return \"Unknown Role\" (not N/A).\n\njobBoard:  \nPlatform where job was listed (e.g., LinkedIn, Dice). If unknown, return \"Unknown\".\n\nstatus:  \nOne of these exact values:\n- Applied → Confirmation messages (e.g., \"Thanks for applying\", \"We received your application\")\n- Assessment → Test/coding challenge invitations\n- Interview → Interview scheduling or invitations\n- Rejected → Rejections or declines (e.g., \"Unfortunately\", \"not moving forward\")\n- Reschedule → Rescheduling of interviews or assessments\n- Review&Reply → Recruiter requesting information (e.g., resume, visa, portfolio)\n- Irrelevant → Not job-related or too generic (e.g., newsletters, system-generated emails, OTPs, login setup, confirmation codes, activation links, no interaction required)\n\n→ If the email is unclear or lacks job-related action, return status as \"Review&Reply\".\n\nremarks:  \nOne-line summary of email intent (max 120 characters). If status is Irrelevant, return N/A.\n\nid:  \nFormat = company_jobrole (lowercase, underscores).  \nIf jobRole = \"Unknown Role\", use \"unknown\".  \nIf status is Irrelevant, return N/A.  \nExample: netflix_unknown\n\n---\n\nExample 1: Assessment Email  \ndate: 08/01/2025  \ncompanyName: Atlassian  \njobRole: Frontend Engineer  \njobBoard: LinkedIn  \nstatus: Assessment  \nremarks: Sent coding test link for Frontend Engineer role  \nid: atlassian_frontend_engineer\n\nExample 2: Irrelevant Email (OTP/login/setup)  \ndate: N/A  \ncompanyName: N/A  \njobRole: N/A  \njobBoard: N/A  \nstatus: Irrelevant  \nremarks: N/A  \nid: N/A\n\nExample 3: Vague or incomplete email  \ndate: N/A  \ncompanyName: N/A  \njobRole: N/A  \njobBoard: N/A  \nstatus: Review&Reply  \nremarks: N/A  \nid: N/A\n\n---\n\nRules Recap:  \n- Always return all 7 fields, in this order.  \n- Never output blank fields. Use fallback values only as specified.  \n- Status must exactly match one of the defined categories.  \n- Use consistent ID formatting across emails from same company and role.  \n- Do not return any JSON, arrays, or unsupported formats.\n",
+        "hasOutputParser": true,
+        "options": {
+          "batching": {
+            "batchSize": 5,
+            "delayBetweenBatches": 10000
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "fc1e6f47-4929-42a4-af5e-fac566b82ca1",
+      "name": "Classify Agent",
+      "alwaysOutputData": false,
+      "notesInFlow": false,
+      "retryOnFail": false,
+      "waitBetweenTries": 1000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Get Messages').item.json.id }}",
+        "labelIds": [
+          "Label_1315868601433575677"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2000,
+        832
+      ],
+      "id": "38d8ae2b-47a8-4e23-8f07-79fb58ab4a3c",
+      "name": "Irrelavant Label",
+      "webhookId": "311da7b0-77b3-4da1-99d5-11a708bf30b8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "DmnLzy3w8u3mnJHp",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "23d9b539-e975-45b2-874b-0b65320a6c24",
+              "leftValue": "={{ $json.output.status }}",
+              "rightValue": "=Irrelevant",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        0
+      ],
+      "id": "d9d21c53-1543-43e6-8c82-6730f766d17f",
+      "name": "is it irrelavant?"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        432,
+        176
+      ],
+      "id": "8ac8b81e-4f11-4ee2-b5f1-365257f5a0be",
+      "name": "No Operation, do nothing",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"role\": \"user\",\n      \"parts\": [{\"text\": \"You are a job search assistant. Read job-related emails and extract exactly 7 fields in clean text format. Output must be plain text — no JSON, no bullet points, and no default structures like {'output':'unknown'}. You will receive emails in this format: Date: {{ $json.headers.date }} From: {{ $json.from.text }}  Body: {{ $json.text }} Extract and return all 7 fields, even if values must be defaulted: date: Format MM/DD/YYYY, extracted from the header. If missing, return N/A. companyName: Try to infer from sender address or body. If unclear, return N/A. jobRole: Job title mentioned in the email. If not found, return 'Unknown Role' (not N/A). jobBoard: Platform where job was listed (e.g., LinkedIn, Dice). If unknown, return 'Unknown'. status: One of these exact values: Applied → Confirmation messages (e.g., 'Thanks for applying', 'We received your application') Assessment → Test/coding challenge invitations Interview → Interview scheduling or invitations Rejected → Rejections or declines (e.g., 'Unfortunately', 'not moving forward') Reschedule → Rescheduling of interviews or assessments Review&Reply → Recruiter requesting information (e.g., resume, visa, portfolio) Irrelevant → Not job-related or too generic (e.g., newsletters, system-generated emails, OTPs, login setup, confirmation codes, activation links, no interaction required). If the email is unclear or lacks job-related action, return status as 'Review&Reply'. remarks: One-line summary of email intent (max 120 characters). If status is Irrelevant, return N/A. id: Format = company_jobrole (lowercase, underscores). If jobRole = 'Unknown Role', use 'unknown'. If status is Irrelevant, return N/A. Example: netflix_unknown. Rules Recap: Always return all 7 fields, in this order. Never output blank fields. Use fallback values only as specified. Status must exactly match one of the defined categories. Use consistent ID formatting across emails from same company and role. Do not return any JSON, arrays, or unsupported formats.\"}]\n    }\n  ],\n  \"generationConfig\": {\n    \"temperature\": 0,\n    \"responseMimeType\": \"application/json\",\n    \"responseSchema\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"output\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"date\": {\"type\":\"string\"},\n            \"companyName\": {\"type\":\"string\"},\n            \"jobRole\": {\"type\":\"string\"},\n            \"jobBoard\": {\"type\":\"string\"},\n            \"status\": {\"type\":\"string\"},\n            \"remarks\": {\"type\":\"string\"},\n            \"id\": {\"type\":\"string\"}\n          },\n          \"required\": [\"date\",\"companyName\",\"jobRole\",\"jobBoard\",\"status\",\"remarks\",\"id\"]\n        }\n      },\n      \"required\": [\"output\"]\n    }\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1376,
+        560
+      ],
+      "id": "6a53ff4a-bf8b-4dac-aa4c-3469f5598455",
+      "name": "HTTP Request",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "h6xuqCfD9LiDlQfb",
+          "name": "SJSU"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Helper: find and parse the first top-level JSON object in a string\nfunction extractFirstJsonObject(s) {\n  const start = s.indexOf('{');\n  if (start === -1) return null;\n\n  let depth = 0;\n  for (let i = start; i < s.length; i++) {\n    const ch = s[i];\n    if (ch === '{') depth++;\n    else if (ch === '}') depth--;\n    if (depth === 0) {\n      const candidate = s.slice(start, i + 1);\n      try {\n        return JSON.parse(candidate);\n      } catch (_) {\n        // keep scanning in case earlier brace was inside text\n      }\n    }\n  }\n  return null;\n}\n\nfunction coerceToOutputShape(obj) {\n  // If model returned the inner object directly, wrap it\n  const payload = obj.output ? obj.output : obj;\n\n  const out = {\n    date:          typeof payload.date === 'string' ? payload.date : 'N/A',\n    companyName:   typeof payload.companyName === 'string' ? payload.companyName : 'N/A',\n    jobRole:       typeof payload.jobRole === 'string' ? payload.jobRole : 'Unknown Role',\n    jobBoard:      typeof payload.jobBoard === 'string' ? payload.jobBoard : 'Unknown',\n    status:        typeof payload.status === 'string' ? payload.status : 'Review&Reply',\n    remarks:       typeof payload.remarks === 'string' ? payload.remarks : 'N/A',\n    id:            typeof payload.id === 'string' ? payload.id : 'N/A',\n  };\n  return { output: out };\n}\n\nconst items = $input.all().map(item => {\n  // const raw = item.json?.text ?? item.json?.response ?? item.json?.data ?? JSON.stringify(item.json);\n  const raw = item.json.candidates[0].content.parts[0].text\n  const str = typeof raw === 'string' ? raw : JSON.stringify(raw);\n\n  const jsonObj = extractFirstJsonObject(str);\n  if (!jsonObj) {\n    // Last-resort fallback to keep the flow alive\n    return { json: { output: {\n      date: 'N/A',\n      companyName: 'N/A',\n      jobRole: 'Unknown Role',\n      jobBoard: 'Unknown',\n      status: 'Review&Reply',\n      remarks: 'N/A',\n      id: 'N/A'\n    }}};\n  }\n\n  return { json: coerceToOutputShape(jsonObj) };\n});\n\nreturn items;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        560
+      ],
+      "id": "cd0374e5-2797-4ae7-91eb-900e6fc5a417",
+      "name": "Code"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2928,
+        752
+      ],
+      "id": "f5dd6aa9-e675-4c01-869a-0010e967b1ab",
+      "name": "No Operation, do nothing1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        704,
+        544
+      ],
+      "id": "53872feb-5079-45c3-a937-c35304559fcc",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "amount": 2
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        944,
+        560
+      ],
+      "id": "e84b36a4-b617-4dd1-949a-957480432c9b",
+      "name": "Wait",
+      "webhookId": "46a92142-abe0-4eb0-9656-590f477a2333"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Classify Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Applied Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Assessment Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Interview Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejected label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reschedule Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review&Reply Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Irrelavant Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Classify Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get Messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Messages": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clean text": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classify Agent": {
+      "main": [
+        [
+          {
+            "node": "is it irrelavant?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Applied Label": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assessment Label": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interview Label": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rejected label": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reschedule Label": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review&Reply Label": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Irrelavant Label": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "No Operation, do nothing1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "clean text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "aa387098-de74-4411-ad27-76443584cb97",
+  "meta": {
+    "instanceId": "6e3ed0e8c47d78a29c77209b9187df8a17d516bb397992efc10f13c3b0acf972"
+  },
+  "id": "4pxdoYm1s4UmPWeu",
+  "tags": []
+}
